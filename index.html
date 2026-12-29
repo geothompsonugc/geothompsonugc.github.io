@@ -14,7 +14,7 @@
 <style>
 :root{
   --bg:#FFF6F8; --paper:#FFFFFF; --ink:#2B1622; --muted:#735E69; --line:#F0DCE4;
-  --pink:#D9346F; --pink-soft:#FBE1EA; --sun:#E9772F; --sun-soft:#FDEBDD;
+  --pink:#B8265A; --pink-soft:#FBE1EA; --sun:#E9772F; --sun-soft:#FDEBDD;
   --display:"Bricolage Grotesque","Avenir Next",system-ui,sans-serif;
   --body:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
   --r:18px;
@@ -31,7 +31,7 @@ h3{font-size:20px;font-weight:600}
 p{margin:0 0 14px;max-width:62ch}
 .eyebrow{font-size:13px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--pink)}
 .btn{display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:16px;text-decoration:none;padding:13px 22px;border-radius:999px;border:2px solid var(--ink);color:var(--ink);background:transparent;cursor:pointer;transition:transform .15s,background .15s,color .15s}
-.btn:hover,.btn:focus-visible{transform:translateY(-2px);outline:none}
+.btn:hover,.btn:focus-visible{transform:translateY(-2px)}
 .btn.solid{background:var(--pink);border-color:var(--pink);color:#fff}
 .btn.solid:hover{background:var(--ink);border-color:var(--ink)}
 
@@ -143,10 +143,19 @@ section{padding-block:96px;scroll-margin-top:70px}
 @media (max-width:860px){.contact{grid-template-columns:1fr}.contact img{max-width:320px}}
 footer{padding-block:40px 56px;color:var(--muted);font-size:14px}
 footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
-:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}.contact :focus-visible{outline-color:#fff}
+.skip{position:absolute;left:12px;top:-80px;z-index:40;background:var(--ink);color:#fff;padding:12px 18px;border-radius:10px;font-weight:700}.skip:focus{top:12px}
+.phone .sticker{background:#B4521A}
+video:focus,video:focus-within{outline:3px solid var(--ink);outline-offset:3px}
+.ticker{position:relative}.ticker .stop{position:absolute;right:0;top:0;bottom:0;border:0;background:var(--ink);color:#fff;font:600 14px var(--body,Inter,system-ui,sans-serif);padding:0 18px;cursor:pointer;box-shadow:-18px 0 18px var(--ink)}
+.ticker .stop:focus-visible{outline-color:#fff;outline-offset:-5px}.ticker.still .track{animation-play-state:paused}
+@media (prefers-reduced-motion:reduce){.ticker .stop{display:none}}
+@media (max-width:400px){.phone{width:calc(100% - 20px)}.phone .sticker{right:-8px}.phone .tag{left:0}.hero h1{font-size:40px}.formats span{font-size:16px}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
+<a class="skip" href="#top">Skip to the main content</a>
 
 <header class="nav">
   <div class="wrap">
@@ -160,7 +169,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
   </div>
 </header>
 
-<main id="top">
+<main id="top" tabindex="-1" style="outline:none">
 <section class="hero">
   <div class="wrap">
     <div>
@@ -173,7 +182,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
       </div>
     </div>
     <div class="phone">
-      <video src="media/intro.mp4?v=7" poster="media/intro.jpg?v=7" controls playsinline preload="metadata" aria-label="Geo introduces herself"></video>
+      <video src="media/intro.mp4?v=7" poster="media/intro.jpg?v=7" controls playsinline preload="metadata" aria-label="Geo's intro video"><track kind="captions" srclang="en" label="English" src="media/intro.vtt"></video>
       <div class="sticker">Gen X<br>&amp; proud</div>
       <button type="button" class="play" aria-label="Play my intro video"></button>
       <button type="button" class="tag"><b>Hi, I'm Geo!</b>Tap to meet me</button>
@@ -181,10 +190,10 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
   </div>
 </section>
 
-<div class="ticker" aria-hidden="true"><div class="track">
+<div class="ticker"><div class="track" aria-hidden="true">
   <span>Skincare for mature skin</span><span>Melanin-rich beauty</span><span>Perimenopause &amp; midlife</span><span>K-beauty</span><span>Travel</span><span>Fitness</span><span>Fashion over 40</span><span>Beauty tech</span>
   <span>Skincare for mature skin</span><span>Melanin-rich beauty</span><span>Perimenopause &amp; midlife</span><span>K-beauty</span><span>Travel</span><span>Fitness</span><span>Fashion over 40</span><span>Beauty tech</span>
-</div></div>
+</div><button type="button" class="stop" aria-label="Pause the moving words">Pause</button></div>
 
 <section id="work">
   <div class="wrap">
@@ -194,37 +203,37 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
     </div>
     <div class="reels">
       <article class="reel">
-        <video src="media/boj-sunscreen.mp4" poster="media/boj-sunscreen.jpg" controls playsinline preload="none"></video>
+        <video src="media/boj-sunscreen.mp4" poster="media/boj-sunscreen.jpg" controls playsinline preload="none" aria-label="Geo's video: Beauty of Joseon, Relief Sun sunscreen"><track kind="captions" srclang="en" label="English" src="media/boj-sunscreen.vtt"></video>
         <div class="meta"><div class="brand">Beauty of Joseon</div><h3>Relief Sun sunscreen</h3>
         <div class="chips"><span class="chip">Hook-led demo</span><span class="chip alt">No white cast</span><span class="chip len">0:29</span></div></div>
       </article>
       <article class="reel">
-        <video src="media/loreal.mp4" poster="media/loreal.jpg" controls playsinline preload="none"></video>
+        <video src="media/loreal.mp4" poster="media/loreal.jpg" controls playsinline preload="none" aria-label="Geo's video: L'Oréal Paris, EverPure haircare"><track kind="captions" srclang="en" label="English" src="media/loreal.vtt"></video>
         <div class="meta"><div class="brand">L'Oréal Paris</div><h3>EverPure haircare</h3>
         <div class="chips"><span class="chip">Shop with me</span><span class="chip alt">Natural hair demo</span><span class="chip len">0:42</span></div></div>
       </article>
       <article class="reel">
-        <video src="media/dove.mp4" poster="media/dove.jpg" controls playsinline preload="none"></video>
+        <video src="media/dove.mp4" poster="media/dove.jpg" controls playsinline preload="none" aria-label="Geo's video: Dove, Body wash"><track kind="captions" srclang="en" label="English" src="media/dove.vtt"></video>
         <div class="meta"><div class="brand">Dove</div><h3>Body wash</h3>
         <div class="chips"><span class="chip">In-shower demo</span><span class="chip alt">Testimonial</span><span class="chip len">0:23</span></div></div>
       </article>
       <article class="reel">
-        <video src="media/purito-howto.mp4" poster="media/purito-howto.jpg" controls playsinline preload="none"></video>
+        <video src="media/purito-howto.mp4" poster="media/purito-howto.jpg" controls playsinline preload="none" aria-label="Geo's video: Purito Seoul, Bamboo Panthenol routine"><track kind="captions" srclang="en" label="English" src="media/purito-howto.vtt"></video>
         <div class="meta"><div class="brand">Purito Seoul</div><h3>Bamboo Panthenol routine</h3>
         <div class="chips"><span class="chip">Routine</span><span class="chip alt">Review</span><span class="chip len">1:07</span></div></div>
       </article>
       <article class="reel">
-        <video src="media/purito-routine.mp4" poster="media/purito-routine.jpg" controls playsinline preload="none"></video>
+        <video src="media/purito-routine.mp4" poster="media/purito-routine.jpg" controls playsinline preload="none" aria-label="Geo's video: Purito Seoul, Skincare application"><track kind="captions" srclang="en" label="English" src="media/purito-routine.vtt"></video>
         <div class="meta"><div class="brand">Purito Seoul</div><h3>Skincare application</h3>
         <div class="chips"><span class="chip">How-to</span><span class="chip alt">Texture shots</span><span class="chip len">2:53</span></div></div>
       </article>
       <article class="reel">
-        <video src="media/skala.mp4" poster="media/skala.jpg" controls playsinline preload="none"></video>
+        <video src="media/skala.mp4" poster="media/skala.jpg" controls playsinline preload="none" aria-label="Geo's video: SKALA, Mais Crespos hair cream"><track kind="captions" srclang="en" label="English" src="media/skala.vtt"></video>
         <div class="meta"><div class="brand">SKALA</div><h3>Mais Crespos hair cream</h3>
         <div class="chips"><span class="chip">Wash-day review</span><span class="chip alt">4A/4B natural hair</span><span class="chip len">0:59</span></div></div>
       </article>
       <article class="reel">
-        <video src="media/ordinary-hair-serum.mp4" poster="media/ordinary-hair-serum.jpg" controls playsinline preload="none"></video>
+        <video src="media/ordinary-hair-serum.mp4" poster="media/ordinary-hair-serum.jpg" controls playsinline preload="none" aria-label="Geo's video: The Ordinary, Multi-Peptide Serum for Hair Density"><track kind="captions" srclang="en" label="English" src="media/ordinary-hair-serum.vtt"></video>
         <div class="meta"><div class="brand">The Ordinary</div><h3>Multi-Peptide Serum for Hair Density</h3>
         <div class="chips"><span class="chip">Testimonial</span><span class="chip alt">Perimenopause hair</span><span class="chip len">0:48</span></div></div>
       </article>
@@ -333,8 +342,9 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 <script>
 document.getElementById('copy').addEventListener('click',e=>{
   const t=document.getElementById('email').textContent.trim();
-  navigator.clipboard.writeText(t).then(()=>{e.target.textContent='Copied!';setTimeout(()=>e.target.textContent='Copy email',1600)}).catch(()=>{const r=document.createRange();r.selectNodeContents(document.getElementById('email'));getSelection().removeAllRanges();getSelection().addRange(r)});
+  navigator.clipboard.writeText(t).then(()=>{e.target.textContent='Copied!';e.target.setAttribute('aria-live','polite');setTimeout(()=>e.target.textContent='Copy email',1600)}).catch(()=>{const r=document.createRange();r.selectNodeContents(document.getElementById('email'));getSelection().removeAllRanges();getSelection().addRange(r)});
 });
+document.querySelector('.ticker .stop').addEventListener('click',e=>{const s=e.target.closest('.ticker').classList.toggle('still');e.target.textContent=s?'Play':'Pause';e.target.setAttribute('aria-label',(s?'Play':'Pause')+' the moving words')});
 (()=>{const ph=document.querySelector('.phone'),iv=ph.querySelector('video');const go=()=>{iv.muted=false;iv.play()};ph.querySelectorAll('.play,.tag').forEach(b=>b.addEventListener('click',go));iv.addEventListener('play',()=>ph.classList.add('playing'));iv.addEventListener('pause',()=>ph.classList.remove('playing'));iv.addEventListener('ended',()=>ph.classList.remove('playing'))})();
 document.querySelectorAll('video').forEach(v=>v.addEventListener('play',()=>document.querySelectorAll('video').forEach(o=>{if(o!==v)o.pause()})));
 </script>
